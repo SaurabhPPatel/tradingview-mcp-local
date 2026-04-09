@@ -46,8 +46,7 @@ Describe the specific issue you're encountering:
 
 ### 🔍 What Have You Tried?
 Please check all that apply:
-- [ ] Followed the README installation guide
-- [ ] Checked the INSTALLATION.md detailed guide
+- [ ] Followed **SETUP.md** in this repository
 - [ ] Restarted Claude Desktop
 - [ ] Verified JSON configuration syntax
 - [ ] Tried the manual installation method
@@ -78,8 +77,7 @@ If applicable, add screenshots showing:
 
 ### 🎯 Expected Outcome
 What are you trying to achieve? For example:
-- "I want to ask Claude about crypto prices"
-- "I want to analyze stocks with technical indicators"
+- "I want to analyze NSE or BSE stocks with technical indicators"
 - "I want to find trading opportunities"
 
 ### ✅ Checklist

@@ -11,6 +11,7 @@ Works with any symbol Yahoo Finance supports:
   Indices: ^GSPC (S&P500), ^DJI (Dow), ^IXIC (NASDAQ)
   FX:      EURUSD=X, GBPUSD=X
   Turkish: THYAO.IS, SASA.IS
+  India (NSE): TCS.NS, RELIANCE.NS, INFY.NS
 """
 from __future__ import annotations
 
@@ -64,7 +65,7 @@ def get_price(symbol: str) -> dict:
     Get real-time price data for any Yahoo Finance symbol.
 
     Args:
-        symbol: Yahoo Finance symbol (e.g. "AAPL", "BTC-USD", "THYAO.IS", "^GSPC")
+        symbol: Yahoo Finance symbol (e.g. "AAPL", "BTC-USD", "THYAO.IS", "TCS.NS", "^GSPC")
 
     Returns:
         dict with price, change, change_pct, currency, exchange, market_state

@@ -4,45 +4,20 @@ from typing import Set
 
 ALLOWED_TIMEFRAMES: Set[str] = {"5m", "15m", "1h", "4h", "1D", "1W", "1M"}
 
-# Exchanges that represent stock markets (not crypto)
-STOCK_EXCHANGES: Set[str] = {"egx", "bist", "nasdaq", "nyse", "bursa", "myx", "klse", "ace", "leap", "hkex", "hk", "hsi"}
+# Indian stock exchanges only (TradingView market "india" for both NSE and BSE)
+STOCK_EXCHANGES: Set[str] = {"nse", "bse"}
 
 EXCHANGE_SCREENER = {
-    "all": "crypto",
-    "huobi": "crypto",
-    "kucoin": "crypto",
-    "coinbase": "crypto",
-    "gateio": "crypto",
-    "binance": "crypto",
-    "bitfinex": "crypto",
-    "bitget": "crypto",
-    "bybit": "crypto",
-    "okx": "crypto",
-    "bist": "turkey",
-    # Egyptian Stock Market Support
-    "egx": "egypt",
-    "nasdaq": "america",
-    # Malaysia Stock Market Support
-    "bursa": "malaysia",
-    "myx": "malaysia",
-    "klse": "malaysia",
-    "ace": "malaysia",      # ACE Market (Access, Certainty, Efficiency)
-    "leap": "malaysia",     # LEAP Market (Leading Entrepreneur Accelerator Platform)
-    # Hong Kong Stock Market Support
-    "hkex": "hongkong",     # Hong Kong Exchange
-    "hk": "hongkong",       # Hong Kong (alternate)
-    "hsi": "hongkong",      # Hang Seng Index constituents
-    "nyse": "america",
+    "nse": "india",
+    "bse": "india",
 }
 
 # Get absolute path to coinlist directory relative to this module
-# This file is at: src/tradingview_mcp/core/utils/validators.py
-# We want: src/tradingview_mcp/coinlist/
 _this_file = __file__
-_utils_dir = os.path.dirname(_this_file)  # core/utils
-_core_dir = os.path.dirname(_utils_dir)   # core  
-_package_dir = os.path.dirname(_core_dir) # tradingview_mcp
-COINLIST_DIR = os.path.join(_package_dir, 'coinlist')
+_utils_dir = os.path.dirname(_this_file)
+_core_dir = os.path.dirname(_utils_dir)
+_package_dir = os.path.dirname(_core_dir)
+COINLIST_DIR = os.path.join(_package_dir, "coinlist")
 
 
 def sanitize_timeframe(tf: str, default: str = "5m") -> str:
@@ -52,7 +27,7 @@ def sanitize_timeframe(tf: str, default: str = "5m") -> str:
     return tfs if tfs in ALLOWED_TIMEFRAMES else default
 
 
-def sanitize_exchange(ex: str, default: str = "kucoin") -> str:
+def sanitize_exchange(ex: str, default: str = "nse") -> str:
     if not ex:
         return default
     exs = ex.strip().lower()
@@ -66,4 +41,4 @@ def is_stock_exchange(exchange: str) -> bool:
 
 def get_market_type(exchange: str) -> str:
     """Return the TradingView market type for screener queries."""
-    return EXCHANGE_SCREENER.get(exchange.strip().lower(), "crypto")
+    return EXCHANGE_SCREENER.get(exchange.strip().lower(), "india")

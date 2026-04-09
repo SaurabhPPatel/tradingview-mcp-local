@@ -1,14 +1,13 @@
 [project]
-name = "tradingview-mcp-server"
-version = "0.7.0"
-description = "Advanced AI Trading Intelligence Framework — MCP server with walk-forward backtesting, trade logs, equity curves, 1h timeframe, sentiment, Yahoo Finance, and 30+ technical analysis tools"
-readme = "README.md"
+name = "tradingview-mcp-local"
+version = "1.0.0"
+description = "Local MCP server for NSE and BSE Indian stock market analysis with technical screening, backtesting, sentiment, and news"
+readme = "SETUP.md"
 requires-python = ">=3.10"
 authors = [
   { name = "Atila Ahmettaner" }
 ]
-urls = { Repository = "https://github.com/atilaahmettaner/tradingview-mcp" }
-keywords = ["mcp", "tradingview", "crypto", "technical analysis", "screener", "backtesting", "walk-forward", "sentiment", "yahoo-finance", "trading", "agents", "algorithmic-trading", "equity-curve"]
+keywords = ["mcp", "tradingview", "nse", "bse", "india", "technical-analysis", "screener", "backtesting", "yahoo-finance", "trading"]
 classifiers = [
     "Programming Language :: Python :: 3",
     "License :: OSI Approved :: MIT License",
@@ -21,7 +20,6 @@ dependencies = [
 ]
 
 [project.scripts]
-# Entry point now points to packaged module
 tradingview-mcp = "tradingview_mcp.server:main"
 
 [tool.setuptools.packages.find]

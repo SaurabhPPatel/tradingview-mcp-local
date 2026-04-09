@@ -1,11 +1,14 @@
 from __future__ import annotations
 import os
 from typing import List
-from ..utils.validators import COINLIST_DIR
+from ..utils.validators import COINLIST_DIR, STOCK_EXCHANGES
 
 
 def load_symbols(exchange: str) -> List[str]:
-    """Load symbols for a given exchange, with multiple fallback strategies."""
+    """Load symbols for NSE or BSE from coinlist (nse.txt / bse.txt)."""
+    ex = (exchange or "").strip().lower()
+    if ex not in STOCK_EXCHANGES:
+        return []
     # Try multiple possible paths
     possible_paths = [
         os.path.join(COINLIST_DIR, f"{exchange}.txt"),
